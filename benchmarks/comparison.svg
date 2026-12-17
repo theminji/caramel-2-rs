@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 550" width="1000" height="550" role="img" aria-labelledby="title desc">
+<title id="title">Caramel-2 on the RTX 4060 Laptop GPU</title>
+<desc id="desc">Rust with LibTorch and Python with MLX. Throughput in seconds of audio per second of generation, first chunk latency in milliseconds and peak process memory in GiB.</desc>
+<rect width="1000" height="550" rx="18" fill="#fbf8f2"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<text x="35" y="47" font-size="27" font-weight="700" fill="#211f1c" text-anchor="start">Caramel-2  /  CUDA</text>
+<text x="35" y="76" font-size="17" font-weight="400" fill="#605b53" text-anchor="start">RTX 4060 Laptop GPU   ·   6 measured runs per setting</text>
+<rect x="575" y="39" width="16.00" height="16" rx="4" fill="#00746c"/>
+<text x="600" y="54" font-size="19" font-weight="700" fill="#211f1c" text-anchor="start">Rust / LibTorch</text>
+<rect x="785" y="39" width="16.00" height="16" rx="4" fill="#b65324"/>
+<text x="810" y="54" font-size="19" font-weight="700" fill="#211f1c" text-anchor="start">Python / MLX</text>
+<rect x="35" y="100" width="930.00" height="1" rx="0" fill="#d9d4ca"/>
+<text x="35" y="140" font-size="22" font-weight="700" fill="#211f1c" text-anchor="start">Audio throughput</text>
+<text x="965" y="140" font-size="17" font-weight="400" fill="#605b53" text-anchor="end">Higher is faster  ↑</text>
+<text x="35" y="191" font-size="18" font-weight="700" fill="#211f1c" text-anchor="start">One take</text>
+<rect x="205" y="163" width="366.45" height="18" rx="3" fill="#00746c"/>
+<text x="581" y="178" font-size="18" font-weight="700" fill="#00746c" text-anchor="start">2.43×</text>
+<rect x="205" y="189" width="347.14" height="18" rx="3" fill="#b65324"/>
+<text x="562" y="204" font-size="18" font-weight="700" fill="#b65324" text-anchor="start">2.30×</text>
+<text x="35" y="253" font-size="18" font-weight="700" fill="#211f1c" text-anchor="start">Best of four</text>
+<rect x="205" y="225" width="235.90" height="18" rx="3" fill="#00746c"/>
+<text x="451" y="240" font-size="18" font-weight="700" fill="#00746c" text-anchor="start">1.56×</text>
+<rect x="205" y="251" width="214.44" height="18" rx="3" fill="#b65324"/>
+<text x="429" y="266" font-size="18" font-weight="700" fill="#b65324" text-anchor="start">1.42×</text>
+<text x="35" y="315" font-size="18" font-weight="700" fill="#211f1c" text-anchor="start">Streaming</text>
+<rect x="205" y="287" width="665.00" height="18" rx="3" fill="#00746c"/>
+<text x="880" y="302" font-size="18" font-weight="700" fill="#00746c" text-anchor="start">4.40×</text>
+<rect x="205" y="313" width="652.21" height="18" rx="3" fill="#b65324"/>
+<text x="867" y="328" font-size="18" font-weight="700" fill="#b65324" text-anchor="start">4.32×</text>
+<rect x="35" y="357" width="930.00" height="1" rx="0" fill="#d9d4ca"/>
+<text x="35" y="394" font-size="21" font-weight="700" fill="#211f1c" text-anchor="start">First audio</text>
+<text x="369" y="394" font-size="21" font-weight="700" fill="#211f1c" text-anchor="start">Peak memory</text>
+<text x="965" y="394" font-size="17" font-weight="400" fill="#605b53" text-anchor="end">Lower is better  ↓</text>
+<text x="35" y="425" font-size="17" font-weight="400" fill="#605b53" text-anchor="start">First 320 ms chunk</text>
+<rect x="35" y="442" width="153.97" height="18" rx="3" fill="#00746c"/>
+<text x="199" y="457" font-size="18" font-weight="700" fill="#00746c" text-anchor="start">71 ms</text>
+<rect x="35" y="468" width="195.00" height="18" rx="3" fill="#b65324"/>
+<text x="240" y="483" font-size="18" font-weight="700" fill="#b65324" text-anchor="start">90 ms</text>
+<text x="369" y="425" font-size="17" font-weight="400" fill="#605b53" text-anchor="start">GPU  ·  VRAM</text>
+<rect x="369" y="442" width="110.76" height="18" rx="3" fill="#00746c"/>
+<text x="490" y="457" font-size="18" font-weight="700" fill="#00746c" text-anchor="start">3.14 GiB</text>
+<rect x="369" y="468" width="195.00" height="18" rx="3" fill="#b65324"/>
+<text x="574" y="483" font-size="18" font-weight="700" fill="#b65324" text-anchor="start">5.53 GiB</text>
+<text x="684" y="425" font-size="17" font-weight="400" fill="#605b53" text-anchor="start">Host  ·  RSS</text>
+<rect x="684" y="442" width="161.39" height="18" rx="3" fill="#00746c"/>
+<text x="855" y="457" font-size="18" font-weight="700" fill="#00746c" text-anchor="start">4.58 GiB</text>
+<rect x="684" y="468" width="54.49" height="18" rx="3" fill="#b65324"/>
+<text x="748" y="483" font-size="18" font-weight="700" fill="#b65324" text-anchor="start">1.55 GiB</text>
+<text x="35" y="527" font-size="16" font-weight="400" fill="#605b53" text-anchor="start">1× = real-time playback. Memory peaks include model loading and can occur at different times.</text>
+</g></svg>

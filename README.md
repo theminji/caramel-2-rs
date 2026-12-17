@@ -4,6 +4,42 @@ Local English text-to-speech using [Cloudy](https://cloudy.so)’s [Caramel-2](h
 
 ![Caramel-2](cover.png)
 
+## Performance on the same GPU
+
+On an RTX 4060 Laptop GPU, the Rust release generated **10% more audio per second** than the original Python/MLX engine at the default best-of-four setting. The first streaming chunk arrived in **71 ms versus 90 ms**. Peak GPU memory fell from 5.53 to 3.14 GiB, while peak host RAM rose from 1.55 to 4.58 GiB.
+
+![Rust vs Python MLX. Audio throughput relative to playback speed was 2.43× vs 2.30× for one take, 1.56× vs 1.42× for best of four, and 4.40× vs 4.32× for streaming.](benchmarks/comparison.svg)
+
+### Average time to save a WAV
+
+The five-word prompt took about the same time in both engines. For longer prompts, some of the time difference comes from the length of the generated speech. For example, the 32-word best-of-four clips averaged 7.81 seconds in Rust and 9.17 seconds in MLX. The chart accounts for that difference by measuring audio seconds per second of work.
+
+| Prompt | Rust · 1 take | MLX · 1 take | Rust · best of 4 | MLX · best of 4 |
+| --- | ---: | ---: | ---: | ---: |
+| 5 words | 0.85 s | 0.84 s | 1.31 s | 1.29 s |
+| 14 words | 1.37 s | 1.52 s | 2.00 s | 2.31 s |
+| 32 words | 3.27 s | 4.21 s | 5.04 s | 6.50 s |
+
+<details>
+<summary>Benchmark setup, prompts and raw measurements</summary>
+
+Both engines ran separately on the same Linux laptop with a Core i7-13620H and an 8 GB RTX 4060 Laptop GPU. The [Rust release build](https://github.com/theminji/caramel-2-rs/tree/b502f52b349bd514ce481abff6e09d5de0a40545) used LibTorch 2.11.0 (CUDA 13.0). The [original Python implementation](https://github.com/naklecha/caramel-2/blob/f44268ee688ffb1d857c65905e0e35a5e5dd30f8/caramel.py) used Python 3.12 and MLX 0.32.5 (CUDA 12). This compares the two software stacks on CUDA. [Upstream’s M3 Pro measurements](https://github.com/naklecha/caramel-2/blob/f44268ee688ffb1d857c65905e0e35a5e5dd30f8/README.md#how-fast-it-is) cover Apple Silicon separately.
+
+- **WAV generation** used the same checkpoint, female voice, normal tone, 16 steps and default guidance. Each engine stayed loaded for one warm-up round and six measured rounds with starting seeds 697–702. The table reports mean engine time including decoding, selection, mastering with FFmpeg and writing the WAV. Model loading is excluded.
+- **Throughput** divides total returned audio seconds by total elapsed seconds for each mode. Best of four counts only the selected take. Clip lengths vary because the engines sample differently.
+- **Streaming** used the 14-word prompt, seven steps and seed 697. First audio measures the mean time until the API returned 320 ms of samples, excluding playback.
+- **Memory** covers the whole process lifetime, including loading and warm-up. GPU memory is the largest per-process reading sampled with `nvidia-smi` every 50 ms. Short spikes may be missed. Host memory is Linux’s resident high-water mark (`VmHWM`). The peaks can occur at different times.
+
+| Words | Prompt |
+| ---: | --- |
+| 5 | Hello, how are you today? |
+| 14 | I was going to call you yesterday, but I left my phone at home. |
+| 32 | We walked down to the station just before sunset, and by the time we got there, the last train had already left, so we took the long way home together on foot. |
+
+[Download per-run timings and audio lengths](benchmarks/runs.csv). Round zero is the excluded warm-up.
+
+</details>
+
 ## Build on Linux
 
 Use current stable Rust, a C++17 compiler, and **LibTorch 2.11**. For CUDA, use a CUDA-enabled LibTorch build and a GPU supporting BF16. CPU inference uses float32 and needs more system memory. Install FFmpeg with libopus for the original voice conditioning pass. When FFmpeg is absent, the engine skips that pass and still applies EQ, loudness normalization and limiting.
