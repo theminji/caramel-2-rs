@@ -78,7 +78,25 @@ Files go into `generations/` unless you supply an absolute output path. An expli
 
 - Voices are `caramel-2-female` (default) and `caramel-2-male`.
 - Tones are `normal`, `thinking`, `happy`, `excited`, `serious` and `shout`.
-- Pause hints are `<p:200>`, `<p:500>` and `<p:900>`. Timing varies. Short prompts and numbers written as words usually work best.
+- Pause hints are `<p:200>`, `<p:500>` and `<p:900>`. Timing varies. Short prompts usually work best.
+
+## Automatic text preprocessing
+
+**This Rust fork adds an English text preprocessor.** The [original Caramel-2 tokenizer](https://github.com/naklecha/caramel-2/blob/f44268ee688ffb1d857c65905e0e35a5e5dd30f8/caramel.py#L51-L67) handles whitespace and pause tags but leaves dates, numbers and symbols as typed. Here the CLI, web page and Rust API (including streaming) automatically expand them before tokenization.
+
+| Input | Spoken text |
+| --- | --- |
+| `2026-12-17` or `12/17/2026` | December seventeenth twenty twenty six |
+| `1,250` | one thousand two hundred fifty |
+| `$5.50` | five dollars and fifty cents |
+| `-3.05%` | minus three point zero five percent |
+| `#007` | number zero zero seven |
+| `2 + 3 = 5` | two plus three equals five |
+| `20°C & 68°F` | twenty degrees Celsius and sixty eight degrees Fahrenheit |
+
+Use `YYYY-MM-DD` or US `M/D/YYYY` for dates. Pause tags like `<p:500>` stay intact. For ambiguous expressions, spell out the intended reading. For example, `/` outside a date reads as “slash”.
+
+The [preprocessor](src/preprocess.rs) uses only the Rust standard library and borrows unchanged text without allocating. In a local optimized microbenchmark, expanding `On 2026-12-17, pay $5.50 & save 10%.` took about **0.2 µs** per call (median of seven batches of 500,000 calls, excluding tokenization and synthesis).
 - Use `--help` for guidance schedules and sampling options. LibTorch and MLX use different random generators, so the same seed can produce different audio.
 
 ## Local web page

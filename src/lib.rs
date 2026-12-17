@@ -1,6 +1,7 @@
 //! Local Caramel-2 inference using Cloudy's original safetensors.
 mod audio;
 mod model;
+mod preprocess;
 mod vocoder;
 use anyhow::{Context, Result, ensure};
 use serde::Deserialize;
@@ -99,7 +100,7 @@ fn encode(tok: &Tokenizer, text: &str, opt: &Options) -> Result<Vec<i64>> {
     let chunk = |s: &str, ids: &mut Vec<i64>| -> Result<()> {
         if !s.trim().is_empty() {
             let tokens = tok
-                .encode(s.trim(), false)
+                .encode(preprocess::normalize(s.trim()).as_ref(), false)
                 .map_err(anyhow::Error::from_boxed)?;
             ids.extend(tokens.get_ids().iter().map(|&x| i64::from(x)));
         }
@@ -285,6 +286,13 @@ mod tests {
     #[ignore = "requires Caramel-2 weights"]
     fn real_speech() -> Result<()> {
         let engine = CaramelEngine::new()?;
+        let ids = |text| encode(&engine.tokenizer, text, &Options::default());
+        assert_eq!(
+            ids("On 2026-12-17, <p:500> pay $5 & save 10%.")?,
+            ids(
+                "On December seventeenth twenty twenty six, <p:500> pay five dollars and save ten percent."
+            )?
+        );
         let mut samples = Vec::new();
         engine.stream("Hello, this is a test.", "caramel-2-female", |chunk| {
             assert!(matches!(chunk.len(), 7680 | 15360));
